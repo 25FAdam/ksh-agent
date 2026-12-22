@@ -21,3 +21,17 @@ testpaths = ["tests"]
 addopts = ["--strict-markers", "--strict-config"]
 xfail_strict = true
 filterwarnings = ["error"]
+
+[tool.ruff.lint]
+# RUF is left out: it flags the en dash in Hungarian text such as "2015–2024".
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+line-ending = "lf"
+
+[tool.mypy]
+strict = true
+files = ["src"]
+python_version = "3.11"
+warn_unreachable = true
