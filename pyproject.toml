@@ -1,0 +1,41 @@
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14"]
+build-backend = "uv_build"
+
+[project]
+name = "kshagent"
+version = "0.0.0"
+description = "Hungarian-language agentic data analyst over official KSH statistics"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["mypy", "pre-commit", "pytest", "pytest-socket", "ruff"]
+
+[tool.uv]
+required-version = ">=0.13.7,<0.14"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config", "--allow-hosts=127.0.0.1,::1"]
+xfail_strict = true
+filterwarnings = [
+    "error",
+    # pytest-socket warns before it raises; keep its own exception visible.
+    "default:A test tried to use socket:UserWarning",
+]
+
+[tool.ruff.lint]
+# RUF is left out: it flags the en dash in Hungarian text such as "2015–2024".
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+line-ending = "lf"
+
+[tool.mypy]
+strict = true
+files = ["src"]
+python_version = "3.11"
+warn_unreachable = true

@@ -1,0 +1,28 @@
+# Local hooks only: tool versions come from uv.lock, so hooks and CI cannot drift.
+repos:
+  - repo: local
+    hooks:
+      - id: uv-lock
+        name: uv lock --check
+        entry: uv lock --check
+        language: system
+        files: ^(pyproject\.toml|uv\.lock)$
+        pass_filenames: false
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --locked ruff check .
+        language: system
+        files: (\.pyi?|^pyproject\.toml|^uv\.lock|^\.python-version)$
+        pass_filenames: false
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --locked ruff format .
+        language: system
+        files: (\.pyi?|^pyproject\.toml|^uv\.lock|^\.python-version)$
+        pass_filenames: false
+      - id: mypy
+        name: mypy
+        entry: uv run --locked mypy
+        language: system
+        always_run: true  # deleting a module can break the types of others
+        pass_filenames: false
