@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Secrets
+.env
+*.key
+
+# Data: raw downloads are not versioned; the normalised snapshot is
+data/raw/
+data/cache/
+!data/snapshot/
+
+# Eval / runtime artefacts (reports in eval/reports/ ARE versioned)
+eval/runs/
+traces/
+*.jsonl.tmp
+
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
