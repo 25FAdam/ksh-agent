@@ -13,7 +13,8 @@ dist/
 build/
 
 # Secrets
-.env
+.env*
+!.env.example
 *.key
 
 # Data: raw downloads are not versioned; the normalised snapshot is
