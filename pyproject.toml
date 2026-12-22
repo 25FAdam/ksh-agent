@@ -18,9 +18,13 @@ required-version = ">=0.13.7,<0.14"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = ["--strict-markers", "--strict-config"]
+addopts = ["--strict-markers", "--strict-config", "--allow-hosts=127.0.0.1,::1"]
 xfail_strict = true
-filterwarnings = ["error"]
+filterwarnings = [
+    "error",
+    # pytest-socket warns before it raises; keep its own exception visible.
+    "default:A test tried to use socket:UserWarning",
+]
 
 [tool.ruff.lint]
 # RUF is left out: it flags the en dash in Hungarian text such as "2015–2024".
