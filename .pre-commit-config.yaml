@@ -10,19 +10,19 @@ repos:
         pass_filenames: false
       - id: ruff-check
         name: ruff check
-        entry: uv run --locked ruff check --force-exclude
+        entry: uv run --locked ruff check .
         language: system
-        types_or: [python, pyi]
-        require_serial: true
+        files: (\.pyi?|^pyproject\.toml|^uv\.lock|^\.python-version)$
+        pass_filenames: false
       - id: ruff-format
         name: ruff format
-        entry: uv run --locked ruff format --force-exclude
+        entry: uv run --locked ruff format .
         language: system
-        types_or: [python, pyi]
-        require_serial: true
+        files: (\.pyi?|^pyproject\.toml|^uv\.lock|^\.python-version)$
+        pass_filenames: false
       - id: mypy
         name: mypy
         entry: uv run --locked mypy
         language: system
-        types_or: [python, pyi]
+        always_run: true  # deleting a module can break the types of others
         pass_filenames: false
